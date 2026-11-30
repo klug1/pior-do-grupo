@@ -317,7 +317,7 @@ function cartaoPergunta(s) {
   c.append(el("div", { class: "vencedor" },
     el("div", { class: "coroa", "aria-hidden": "true" }, quem.length > 1 ? "🤝" : "🏆"),
     el("div", { class: "nome-v" }, quem.length ? nomesJuntos(quem) : "Ninguém"),
-    el("p", {}, quem.length > 1 ? `empate com ${plural(max, "voto", "votos")} cada` : `com ${plural(max, "voto", "votos")} de ${plural(s.votos, "voto", "votos")}`)));
+    el("p", {}, quem.length > 1 ? `empate com ${plural(max, "voto", "votos")} cada` : `com ${max} de ${plural(s.votos, "voto", "votos")}`)));
   c.append(barras(cont));
   c.append(el("div", { class: "linha-botoes" },
     el("button", { class: "botao lima pequeno", onclick: (ev) => compartilharImagem(ev.currentTarget, () => cardResultado(perg, cont, s.votos), `pior-do-grupo-${perg.numero}`) }, "📸 Stories"),
