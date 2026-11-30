@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>O pior do grupo</title>
+  <meta name="description" content="Crie um grupo, chame os amigos e votem em segredo: quem seria preso primeiro? Todo dia 3 perguntas novas e um ranking do pior do grupo.">
+  <meta name="theme-color" content="#2A0E4F">
+  <meta name="referrer" content="no-referrer">
+  <meta property="og:title" content="O pior do grupo 😈">
+  <meta property="og:description" content="Votação secreta entre amigos: quem seria preso primeiro? Entra aí e vota.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='26' fill='%232A0E4F'/><text x='50' y='70' font-size='60' text-anchor='middle'>😈</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <header class="topo">
+    <a class="marca" href="./" id="marca">o pior<br><span>do grupo</span></a>
+    <button class="pilula" id="btn-convidar-topo" hidden>+ Convidar</button>
+  </header>
+
+  <main id="app">
+    <p class="carregando" id="carregando">Carregando…</p>
+
+    <!-- Início -->
+    <section id="tela-inicio" hidden>
+      <div class="hero">
+        <div class="hero-emoji" aria-hidden="true">😈</div>
+        <h1>Quem do seu grupo seria <mark>preso primeiro?</mark></h1>
+        <p>Crie um grupo, mande o link no zap e votem em segredo. Todo dia 3 perguntas novas — e um ranking do pior do grupo.</p>
+      </div>
+
+      <form class="cartao" id="form-criar" autocomplete="off">
+        <h2>Criar um grupo</h2>
+        <label>Nome do grupo
+          <input id="criar-nome" maxlength="30" placeholder="Ex.: Os Sem Futuro" required>
+        </label>
+        <label>Seu apelido
+          <input id="criar-apelido" maxlength="20" placeholder="Como a galera te chama" required>
+        </label>
+        <button class="botao principal" type="submit">Criar e chamar a galera</button>
+        <p class="miudo">Sem cadastro, sem senha, sem e-mail. Só um apelido.</p>
+      </form>
+
+      <div class="cartao" id="meus-grupos" hidden>
+        <h2>Seus grupos</h2>
+        <div class="lista" id="lista-grupos"></div>
+      </div>
+
+      <div class="cartao como">
+        <h2>Como funciona</h2>
+        <ol>
+          <li><b>3 perguntas novas por dia</b> (vira à meia-noite, horário de Brasília).</li>
+          <li>Cada um vota em alguém do grupo. <b>O voto é secreto</b> — ninguém vê quem votou em quem.</li>
+          <li>O resultado abre quando <b>mais da metade</b> do grupo votou. Quem não votou só vê depois de votar.</li>
+          <li>À meia-noite tudo fecha e entra no <b>ranking do pior do grupo</b>.</li>
+          <li>Precisa de pelo menos <b>3 pessoas</b> pra começar.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Entrar por convite -->
+    <section id="tela-entrar" hidden>
+      <form class="cartao" id="form-entrar" autocomplete="off">
+        <p class="etiqueta">Você foi chamado pro grupo</p>
+        <h1 class="nome-grupo" id="entrar-nome"></h1>
+        <p class="quem-esta" id="entrar-quem"></p>
+        <label>Seu apelido
+          <input id="entrar-apelido" maxlength="20" placeholder="Um que a galera reconheça" required>
+        </label>
+        <button class="botao principal" type="submit">Entrar no grupo</button>
+        <p class="miudo">Sem cadastro, sem senha. Seu voto é sempre secreto.</p>
+      </form>
+    </section>
+
+    <!-- Grupo não encontrado -->
+    <section id="tela-erro" hidden>
+      <div class="cartao centro">
+        <div class="hero-emoji" aria-hidden="true">🫥</div>
+        <h2 id="erro-titulo">Grupo não encontrado</h2>
+        <p id="erro-texto">O link pode estar incompleto. Pede pra mandarem de novo.</p>
+        <a class="botao" href="./">Criar meu próprio grupo</a>
+      </div>
+    </section>
+
+    <!-- Grupo -->
+    <section id="tela-grupo" hidden>
+      <div class="cabeca-grupo">
+        <h1 class="nome-grupo" id="grupo-nome"></h1>
+        <p class="miudo claro" id="grupo-sub"></p>
+      </div>
+      <nav class="abas" role="tablist">
+        <button role="tab" data-aba="hoje" class="ativa">Hoje</button>
+        <button role="tab" data-aba="ranking">Ranking</button>
+        <button role="tab" data-aba="galera">Galera</button>
+      </nav>
+      <div id="painel-hoje" class="painel"></div>
+      <div id="painel-ranking" class="painel" hidden></div>
+      <div id="painel-galera" class="painel" hidden></div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p id="aviso-demo" hidden>Modo demonstração: tudo fica só neste navegador.</p>
+    <p>um app <a href="https://chronosapps.com.br">Chronos</a></p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
